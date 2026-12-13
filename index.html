@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Items for Sale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f0d);--ink:light-dark(#0b0b10,#eef2ef);--mute:light-dark(#5d6168,#9aa39d);--line:light-dark(#e4e6e9,#232a26);--green:light-dark(#00a862,#2bd48a);--mist:light-dark(#eafaf2,#0f2a1d);--card:light-dark(#f6f7f8,#141a17);--red:light-dark(#c2410c,#fb923c);--redmist:light-dark(#fff1e8,#2a1608)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(32px,6vw,48px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.pay{background:var(--mist);border-radius:12px;padding:14px 16px;margin:0 0 22px;font-weight:500}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row img{width:84px;height:84px;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block;background:var(--card)}
+.name{font-weight:600}
+.tag{font:600 13px Inter,sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap;background:var(--mist);color:var(--green)}
+.row.sold img{filter:grayscale(1);opacity:.55}
+.row.sold .name{color:var(--mute)}
+.row.sold .tag{background:var(--redmist);color:var(--red)}
+.msg{color:var(--mute);padding:20px 0}
+dialog{border:0;padding:0;border-radius:14px;max-width:min(92vw,560px);background:var(--bg)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog img{display:block;max-width:100%;max-height:80vh}
+dialog p{margin:0;padding:10px 14px;font-weight:600;color:var(--ink)}
+@media(max-width:600px){.row{grid-template-columns:64px minmax(0,1fr) auto}.row img{width:64px;height:64px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Items for Sale</h1>
+  <p class="sub">Tap a photo to see it larger.</p>
+  <p class="pay">I accept bank transfer, STC Pay or cash. Please DM me if you are interested.</p>
+  <div class="list" id="list"><p class="msg">Loading…</p></div>
+</div>
+<dialog id="dlg"><img id="dimg" alt=""><p id="dcap"></p></dialog>
+<script>
+const list=document.getElementById('list'),dlg=document.getElementById('dlg'),dimg=document.getElementById('dimg'),dcap=document.getElementById('dcap');
+dlg.addEventListener('click',()=>dlg.close());
+
+// A bundle is only available if all its parts are; a part is gone if a bundle containing it sold.
+function effective(items){
+  const byId=Object.fromEntries(items.map(it=>[it.id,it]));
+  const inSoldBundle=new Set();
+  items.forEach(it=>{if(it.bundle&&!it.available)it.bundle.forEach(x=>inSoldBundle.add(x))});
+  return items.map(it=>{
+    let ok=it.available&&!inSoldBundle.has(it.id);
+    if(it.bundle)ok=it.available&&it.bundle.every(x=>byId[x]?.available);
+    return{...it,ok};
+  });
+}
+
+fetch('items.json?t='+Date.now(),{cache:'no-store'})
+  .then(r=>r.json())
+  .then(items=>{
+    list.innerHTML='';
+    effective(items).forEach(it=>{
+      const r=document.createElement('div');r.className='row'+(it.ok?'':' sold');
+      r.innerHTML='<img loading="lazy"><div class="name"></div><span class="tag"></span>';
+      const img=r.querySelector('img');img.src=it.image;img.alt=it.name;
+      r.querySelector('.name').textContent=it.name;
+      r.querySelector('.tag').textContent=it.ok?'Available':'Not available';
+      img.addEventListener('click',()=>{dimg.src=it.image;dcap.textContent=it.name;dlg.showModal()});
+      list.appendChild(r);
+    });
+  })
+  .catch(()=>{list.innerHTML='<p class="msg">Could not load the list. Please refresh.</p>'});
+</script>
+</body>
+</html>

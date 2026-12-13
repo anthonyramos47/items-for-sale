@@ -1,0 +1,138 @@
+[
+ {
+  "id": "airfryer",
+  "name": "Philips XXL Air Fryer",
+  "image": "images/airfryer.jpg",
+  "available": true
+ },
+ {
+  "id": "sandwich-maker",
+  "name": "Breville Sandwich Maker",
+  "image": "images/sandwich-maker.jpg",
+  "available": true
+ },
+ {
+  "id": "blender",
+  "name": "Blender",
+  "image": "images/blender.jpg",
+  "available": true
+ },
+ {
+  "id": "kettle",
+  "name": "Gooseneck Electric Kettle",
+  "image": "images/kettle.jpg",
+  "available": true
+ },
+ {
+  "id": "rice-cooker",
+  "name": "Rice Cooker",
+  "image": "images/rice-cooker.jpg",
+  "available": true
+ },
+ {
+  "id": "massage-gun",
+  "name": "Massage Gun",
+  "image": "images/massage-gun.jpg",
+  "available": true
+ },
+ {
+  "id": "speaker",
+  "name": "Bluetooth Speaker",
+  "image": "images/speaker.jpg",
+  "available": true
+ },
+ {
+  "id": "bicycle",
+  "name": "Bicycle",
+  "image": "images/bicycle.jpg",
+  "available": true
+ },
+ {
+  "id": "inner-tube-1",
+  "name": "26\" Bike Inner Tube (1)",
+  "image": "images/inner-tube-1.jpg",
+  "available": true
+ },
+ {
+  "id": "inner-tube-2",
+  "name": "26\" Bike Inner Tube (2)",
+  "image": "images/inner-tube-2.jpg",
+  "available": true
+ },
+ {
+  "id": "bowls",
+  "name": "Stainless Steel Bowls with Silicone Lids",
+  "image": "images/bowls.jpg",
+  "available": true
+ },
+ {
+  "id": "jar-large",
+  "name": "Large Airtight Glass Jar",
+  "image": "images/jar-large.jpg",
+  "available": true
+ },
+ {
+  "id": "jar-small-1",
+  "name": "Small Airtight Glass Jar (1)",
+  "image": "images/jar-small-1.jpg",
+  "available": true
+ },
+ {
+  "id": "jar-small-2",
+  "name": "Small Airtight Glass Jar (2)",
+  "image": "images/jar-small-2.jpg",
+  "available": true
+ },
+ {
+  "id": "dip-bars",
+  "name": "Dip Bars",
+  "image": "images/dip-bars.jpg",
+  "available": true
+ },
+ {
+  "id": "pullup-bar",
+  "name": "Doorway Pull-up Bar",
+  "image": "images/pullup-bar.jpg",
+  "available": true
+ },
+ {
+  "id": "yoga-mat",
+  "name": "BeBodywise Yoga Mat",
+  "image": "images/yoga-mat.jpg",
+  "available": true
+ },
+ {
+  "id": "phone-holder",
+  "name": "Flexible Phone Holder",
+  "image": "images/phone-holder.jpg",
+  "available": true
+ },
+ {
+  "id": "vape",
+  "name": "Uwell Caliburn Tenet Vape",
+  "image": "images/vape.jpg",
+  "available": true
+ },
+ {
+  "id": "bundle-workout",
+  "name": "Workout Bundle: Dip Bars + Pull-up Bar + Yoga Mat",
+  "image": "images/bundle-workout.jpg",
+  "available": true,
+  "bundle": [
+   "dip-bars",
+   "pullup-bar",
+   "yoga-mat"
+  ]
+ },
+ {
+  "id": "bundle-jars",
+  "name": "Jar Bundle: All 3 Glass Jars",
+  "image": "images/bundle-jars.jpg",
+  "available": true,
+  "bundle": [
+   "jar-large",
+   "jar-small-1",
+   "jar-small-2"
+  ]
+ }
+]
