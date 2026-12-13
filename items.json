@@ -21,7 +21,7 @@
   "id": "kettle",
   "name": "Gooseneck Electric Kettle",
   "image": "images/kettle.jpg",
-  "available": true
+  "available": false
  },
  {
   "id": "rice-cooker",
@@ -39,7 +39,7 @@
   "id": "speaker",
   "name": "Bluetooth Speaker",
   "image": "images/speaker.jpg",
-  "available": true
+  "available": false
  },
  {
   "id": "bicycle",
