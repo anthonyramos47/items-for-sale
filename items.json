@@ -93,7 +93,7 @@
   "id": "pullup-bar",
   "name": "Doorway Pull-up Bar",
   "image": "images/pullup-bar.jpg",
-  "available": true
+  "available": false
  },
  {
   "id": "yoga-mat",
