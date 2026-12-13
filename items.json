@@ -27,7 +27,7 @@
   "id": "rice-cooker",
   "name": "Rice Cooker",
   "image": "images/rice-cooker.jpg",
-  "available": true
+  "available": false
  },
  {
   "id": "massage-gun",
