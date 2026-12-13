@@ -15,7 +15,7 @@
   "id": "blender",
   "name": "Blender",
   "image": "images/blender.jpg",
-  "available": true
+  "available": false
  },
  {
   "id": "kettle",
