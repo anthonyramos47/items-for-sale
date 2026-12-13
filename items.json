@@ -87,7 +87,7 @@
   "id": "dip-bars",
   "name": "Dip Bars",
   "image": "images/dip-bars.jpg",
-  "available": true
+  "available": false
  },
  {
   "id": "pullup-bar",
